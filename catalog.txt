@@ -1,0 +1,65 @@
+# iPod Classic: Collection catalogue. The store reads this file from "source:" each time it checks GitHub, so
+# adding a game here (and pushing it) puts it in every Q2's store with no new build.
+#
+# One block a game, a blank line between. "repo" is the game's GitHub repository: its latest
+# release's card zip is what GET and UPDATE install, and the repository's name less "q2-", in
+# lower case, is its card folder (as Q2 Pod's App Store makes it). The rest is what the store shows.
+#   repo, name, publisher (default: the repository's owner), year (of the iPod game), needs (what
+#   the player brings), about (words; several "about" lines run on), folder (only for a card folder
+#   not named after the repository, e.g. "folder: .mini-golf" for q2-minigolf), root (yes: install
+#   at the card's root, for a game that only works from there; it then shows in Q2 Pod's Games list
+#   too)
+#
+# Games are installed in .ipodgames/games/<folder>, out of Q2 Pod's Games list, so each shows once.
+# A game whose program opens its own root folder by name (/mnt/mmc/.zuma/...) stays at the root.
+#
+# Each game's newest release with a card zip is the one installed, pre-releases (betas) included.
+
+source: https://raw.githubusercontent.com/Carbon-66/Q2-iPodGames/main/catalog.txt
+
+repo: Carbon-66/Q2-Vortex
+name: Vortex
+publisher: Carbon-66
+year: 2006
+needs: your Vortex .ipg (2006)
+about: Breakout down a tube. Bricks line the inside of a tube in rings that turn; the ball runs
+about: round the wall and down to the far end and back. Keep it in play with your bat on the near
+about: rim, on the wheel, and clear every brick to open the door. 40 levels, then the game makes up its own.
+
+repo: Carbon-66/Q2-ChallengerDeep
+name: Challenger Deep
+publisher: Carbon-66
+year: 2008
+needs: your Pirates of the Caribbean .ipg (2008)
+about: Sail one of nine ships on one of five seas and sink the waves of pirate and navy ships that
+about: come for you, for as long as your hull holds. Steer on the wheel, fire broadsides with Centre.
+
+repo: lampsonlnguyen/q2-zuma
+name: Zuma
+year: 2006
+needs: your Zuma 1.0.ipg (2006)
+about: Spin the stone frog to aim and shoot coloured balls into the chain rolling toward the
+about: golden skull; three of a colour vanish. Adventure and challenge modes, power-ups, saves,
+about: and music from your .ipg if you prepare it.
+
+repo: lampsonlnguyen/q2-minigolf
+folder: .mini-golf
+name: Mini Golf
+year: 2006
+needs: your Mini Golf 1.0.ipg (2006)
+about: Place your ball, aim on the wheel and set the power with Centre. An early build, still
+about: being worked on: the physics are in, the full game isn't yet.
+
+repo: lampsonlnguyen/q2-diamond-crush
+name: Diamond Crush
+year: 2006
+needs: your Bejeweled 1.0.ipg (2006)
+about: A recreation of Bejeweled. Swap two neighbouring gems to line up three or more of a
+about: colour. Move with the wheel and swap with Centre, or tap two gems.
+
+repo: lampsonlnguyen/q2-pego
+name: Pego
+year: 2008
+needs: your Peggle .ipg (2008)
+about: A recreation of Peggle with all 55 adventure layouts, Challenge Mode and Duel Mode. Aim on
+about: the wheel, fine-tune with Prev and Next, shoot with Centre, and clear the orange pegs.
