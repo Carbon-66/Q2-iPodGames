@@ -38,7 +38,7 @@
 
 #include "ip.h"
 
-#define VERSION "1.6"
+#define VERSION "1.7"
 #define APP_DIR "/mnt/mmc/.ipodgames"
 #define INPUT_SOCK "/tmp/q2-ipodgames.input.sock"
 #define LOG_FILE "ipodgames.log"
@@ -189,6 +189,7 @@ int run_game(const char *gdir, const char *id) {
     if (pid < 0) return printf("fork failed (errno %d)\n", errno), -1;
     if (!pid) {
         prctl(PR_SET_PDEATHSIG, SIGTERM, 0, 0, 0); /* the game goes if we do */
+        signal(SIGSEGV, SIG_DFL), signal(SIGBUS, SIG_DFL), signal(SIGILL, SIG_DFL), signal(SIGFPE, SIG_DFL);
         signal(SIGTERM, SIG_DFL), signal(SIGINT, SIG_DFL), signal(SIGHUP, SIG_DFL), signal(SIGPIPE, SIG_DFL);
         if (chdir(gdir)) _exit(126);
         char *argv[] = { bin, (char *)(snd_dev ? snd_dev : ""), (char *)snd_vol, 0 };
@@ -232,6 +233,17 @@ int run_game(const char *gdir, const char *id) {
 /* ---------------------------------------------------------------------------------------------
  * Start and end */
 
+/* a crash: what was happening goes in the log, the panel goes back to Q2 Pod, and we go */
+static void on_crash(int sig) {
+    char line[400];
+    const char *what = net_doing();
+    int n = snprintf(line, sizeof line, "crash: signal %d%s%s\n", sig, what ? " while fetching " : "", what ? what : "");
+    if (n > 0) write(1, line, (size_t)n);
+    if (fbd.open && fbd.var[5] != fbd.y0) fbd.var[5] = fbd.y0, ioctl(fbd.fd, FBIOPAN_DISPLAY, fbd.var);
+    unlink(INPUT_SOCK);
+    _exit(128 + sig);
+}
+
 static void cleanup(void) {
     fb_close();
     if (sock >= 0) close(sock), sock = -1, unlink(INPUT_SOCK);
@@ -242,6 +254,10 @@ int main(int argc, char **argv) {
     signal(SIGINT, on_term);
     signal(SIGHUP, on_term);
     signal(SIGPIPE, SIG_IGN);
+    signal(SIGSEGV, on_crash);
+    signal(SIGBUS, on_crash);
+    signal(SIGILL, on_crash);
+    signal(SIGFPE, on_crash);
 
     snprintf(dir, sizeof dir, "%s", argv[0]);
     char *slash = strrchr(dir, '/');

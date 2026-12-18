@@ -130,6 +130,7 @@ typedef struct {
 enum { NJ_REFRESH = 1, NJ_INSTALL };
 extern NetJob net;
 int net_available(void);
+const char *net_doing(void);     /* the address being fetched, for a crash report */
 void net_refresh(void);          /* the catalogue, then each game's latest release and missing icons */
 void net_install(int game);      /* download the latest release's card zip and unpack it as .<id> */
 void net_finish(void);           /* after NET_DONE/NET_FAILED: join, take the results */

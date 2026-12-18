@@ -91,6 +91,11 @@ still starts what's installed. Requests:
   icons of games whose icons are in this repository (`card/cache/`), so those show with no
   network at all.
 
+OpenSSL's functions for skipping certificate dates are looked up through libcurl's own handle, so
+they come from the OpenSSL libcurl loaded. Q2 Pod 2.0 rebuilt its libraries. Opening `libssl.so.1.1`
+by name found a different version from libcurl's, and the store crashed on its first request. A
+crash now writes `crash: signal N while fetching <address>` to the log before the store quits.
+
 Certificates are checked against `cacert.pem` in the card folder, falling back to
 `/etc/scrobble-ca.pem`. Their dates aren't checked (Q2 Pod's `tls_untimed`). What GitHub last said
 is kept in `ipodgames.sav`, so the store looks right offline.
