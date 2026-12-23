@@ -16,6 +16,7 @@ several of the games only ship betas:
 | Mini Golf | [lampsonlnguyen/q2-minigolf](https://github.com/lampsonlnguyen/q2-minigolf) (card folder `.mini-golf`) |
 | Diamond Crush | [lampsonlnguyen/q2-diamond-crush](https://github.com/lampsonlnguyen/q2-diamond-crush) |
 | Pego | [lampsonlnguyen/q2-pego](https://github.com/lampsonlnguyen/q2-pego) |
+| Texas Hold'em | [lampsonlnguyen/q2-poker](https://github.com/lampsonlnguyen/q2-poker) (a remake: needs no `.ipg`) |
 
 The player's guide (install, controls, tabs) is [card/README.txt](card/README.txt), copied into the
 card folder as `README.txt`.

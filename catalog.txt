@@ -63,3 +63,10 @@ year: 2008
 needs: your Peggle .ipg (2008)
 about: A recreation of Peggle with all 55 adventure layouts, Challenge Mode and Duel Mode. Aim on
 about: the wheel, fine-tune with Prev and Next, shoot with Centre, and clear the orange pegs.
+
+repo: lampsonlnguyen/q2-poker
+name: Texas Hold'em
+year: 2006
+about: A remake of Apple's Texas Hold'em with its own artwork: no .ipg needed. Eight tournaments from
+about: a garage to Las Vegas against 32 players, each with a style and tells to learn. Pick an
+about: action and size your bet on the wheel, and choose with Centre. Play money only.

@@ -4,7 +4,7 @@ iPOD CLASSIC: COLLECTION for the Shanling Q2 (Q2 Pod)
 A store for the Q2 ports of the click-wheel iPod games, in the style of the first iPhone App Store.
 It installs, updates and starts them. The games aren't inside it: each one is a GitHub repository,
 and GET and UPDATE download that repository's newest release (betas included). The catalogue has
-Vortex, Challenger Deep, Zuma, Mini Golf, Diamond Crush and Pego.
+Vortex, Challenger Deep, Zuma, Mini Golf, Diamond Crush, Pego and Texas Hold'em.
 
 INSTALL
 1. Copy the .ipodgames folder to the root of the card. On a Mac, press Cmd-Shift-. in Finder to
@@ -17,9 +17,10 @@ games/challengerdeep, ...), so Q2 Pod's Games list shows iPod Classic: Collectio
 every game a second time. Games already at the card's root (.vortex, .zuma, ...) are moved in when
 the store starts, with your .ipg and saves. A game that only works from the root stays there.
 
-The games still need what they always needed: copy your own .ipg into each game's folder. A
-game's page says whether its .ipg was found, and if not, which folder to copy it to. (A game's own
-messages may still name its old root folder: go by the page.) A game whose repository has no release yet shows no GET button until it has one.
+The games still need what they always needed: copy your own .ipg into each game's folder (Texas
+Hold'em needs none). A game's page says whether its .ipg was found, and if not, which folder to copy
+it to. (A game's own messages may still name its old root folder: go by the page.) A game whose
+repository has no release yet shows no GET button until it has one.
 
 CONTROLS
   Wheel          move the highlight (clockwise goes down)
